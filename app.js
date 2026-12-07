@@ -1,5 +1,6 @@
 // Interfejs ćwiczenia: start -> ćwiczenie -> podsumowanie.
 import { generujSerie, utworzLosowanie, czyZatwierdzic, ocen, podsumuj } from "./logika.js";
+import { uruchomPrzypomnienie } from "./przypomnienie.js";
 
 const ZAKRES = 10; // zakres 5 dojdzie w zadaniu 07
 const POCHWALY = ["Super!", "Brawo!", "Świetnie!", "Ekstra!", "Doskonale!"];
@@ -19,6 +20,7 @@ const ekrany = {
   start: $("ekran-start"),
   cwiczenie: $("ekran-cwiczenie"),
   podsumowanie: $("ekran-podsumowanie"),
+  ustawienia: $("ekran-ustawienia"),
 };
 const el = {
   postep: $("postep"),
@@ -190,4 +192,15 @@ $("powrot").addEventListener("click", () => {
   pokazEkran("start");
 });
 
-pokazEkran("start");
+uruchomPrzypomnienie({ pokazEkran, start: rozpocznij });
+
+// ?start=10 (z powiadomienia lub kalendarza): od razu seria 10, potem adres bez "start",
+// żeby odświeżenie nie startowało ponownie.
+if (parametry.get("start") === "10") {
+  rozpocznij(10);
+  const adres = new URL(window.location.href);
+  adres.searchParams.delete("start");
+  history.replaceState(null, "", adres.pathname + adres.search + adres.hash);
+} else {
+  pokazEkran("start");
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Pełne tło (ikona "maskable"): treść w środkowym kole 40% promienia. -->
+  <rect width="512" height="512" fill="#2b59c3"/>
+  <circle cx="256" cy="256" r="150" fill="#ffc93c"/>
+  <path d="M196 196 L316 316 M316 196 L196 316" stroke="#1e3f8a" stroke-width="44" stroke-linecap="round" fill="none"/>
+</svg>

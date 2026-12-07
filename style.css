@@ -81,18 +81,20 @@ main {
   color: var(--niebieski-ciemny);
 }
 
-/* Ikonka „razy”: niebieski znak × w żółtym kółku (nie krzyżyk błędu). */
+/* Ikonka „razy”: niebieski znak × w żółtym kółku (nie krzyżyk błędu).
+   Rysowana w SVG, więc znak jest dokładnie na środku kółka niezależnie od czcionki. */
 .ikonka {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: inline-block;
   width: 1.2em;
   height: 1.2em;
-  border-radius: 50%;
-  background: #ffc93c;
-  color: var(--niebieski-ciemny);
-  line-height: 1;
-  vertical-align: -0.15em;
+  line-height: 0;
+  vertical-align: -0.2em;
+}
+
+.ikonka svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .pytanie {
@@ -359,6 +361,177 @@ main {
 .przycisk.glowny {
   background: var(--niebieski);
   color: #fff;
+}
+
+/* ZĘBATKA (ustawienia dla rodzica) */
+#ekran-start {
+  position: relative;
+}
+
+.zebatka {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 2px solid var(--ramka);
+  border-radius: 50%;
+  background: #fff;
+  color: #5b6478;
+}
+
+/* USTAWIENIA */
+#ekran-ustawienia {
+  justify-content: flex-start;
+  gap: 14px;
+  text-align: center;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.dla-rodzica {
+  margin: -8px 0 0;
+  font-size: 1.1rem;
+  color: #5b6478;
+}
+
+.karta {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+  max-width: 420px;
+  padding: 16px;
+  border: 2px solid var(--ramka);
+  border-radius: 20px;
+  background: #fff;
+}
+
+.pole {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.godzina {
+  min-height: 56px;
+  padding: 0 12px;
+  border: 2px solid var(--ramka);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--tekst);
+  font: inherit;
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-align: center;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.wlacznik {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.wlacznik input {
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  accent-color: var(--niebieski);
+}
+
+.komunikat,
+.status-zgody,
+.instrukcja-ios,
+.uwaga,
+.podpowiedz {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+.komunikat.ok {
+  color: var(--zielony);
+  font-weight: 700;
+}
+
+.komunikat.blad {
+  color: var(--czerwony);
+  font-weight: 700;
+}
+
+.status-zgody {
+  font-weight: 700;
+}
+
+.instrukcja-ios {
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #fff1d6;
+}
+
+.uwaga {
+  max-width: 420px;
+  color: #5b6478;
+}
+
+.podpowiedz {
+  color: #5b6478;
+}
+
+#ekran-ustawienia .przycisk {
+  min-height: 56px;
+}
+
+/* BANER PRZYPOMNIENIA */
+.baner {
+  position: fixed;
+  z-index: 10;
+  top: max(8px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: calc(100% - 24px);
+  max-width: 480px;
+  padding: 14px 16px;
+  border-radius: 20px;
+  background: var(--niebieski);
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.baner-tekst {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.baner-przyciski {
+  display: flex;
+  gap: 10px;
+}
+
+.baner .przycisk {
+  min-height: 56px;
+  min-width: 120px;
+}
+
+.baner .przycisk.glowny {
+  background: #ffc93c;
+  border-color: #ffc93c;
+  color: var(--niebieski-ciemny);
 }
 
 /* Poziomo i niska wysokość (telefon/tablet w poziomie): działanie obok klawiatury. */
