@@ -184,20 +184,13 @@ function koniecIcs(start, godzina) {
   return czasLokalnyIcs(dzien, `${dwie(Math.floor(reszta / 60))}:${dwie(reszta % 60)}`);
 }
 
-const ZNAKI_UID = "0123456789abcdefghijklmnopqrstuvwxyz";
-
-// Unikalny UID przy każdym pobraniu (iOS może odrzucić powtórzony UID).
-function uidIcs(godzina, teraz, losowa) {
-  let znaki = "";
-  for (let i = 0; i < 6; i++) {
-    znaki += ZNAKI_UID[Math.floor(losowa() * ZNAKI_UID.length) % ZNAKI_UID.length];
-  }
-  return `tabliczka-${godzina.replace(":", "")}-${czasUtcIcs(teraz)}-${znaki}@tabliczka.local`;
+// Stały UID dla danej godziny: ponowne dodanie tej samej godziny nie robi duplikatu.
+function uidIcs(godzina) {
+  return `tabliczka-${godzina.replace(":", "")}@tabliczka.local`;
 }
 
 // k) Plik kalendarza z codziennym przypomnieniem.
-// losowa – funkcja jak Math.random (w testach wstrzykiwana, by wynik był powtarzalny).
-export function utworzIcs(godzina, adres, teraz, losowa = Math.random) {
+export function utworzIcs(godzina, adres, teraz) {
   if (!poprawnaGodzina(godzina)) {
     throw new Error("Godzina musi mieć postać GG:MM (od 00:00 do 23:59).");
   }
@@ -210,7 +203,7 @@ export function utworzIcs(godzina, adres, teraz, losowa = Math.random) {
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     "BEGIN:VEVENT",
-    `UID:${uidIcs(godzina, teraz, losowa)}`,
+    `UID:${uidIcs(godzina)}`,
     `DTSTAMP:${czasUtcIcs(teraz)}`,
     `DTSTART:${czasLokalnyIcs(start, godzina)}`,
     `DTEND:${koniecIcs(start, godzina)}`,
