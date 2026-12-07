@@ -26,6 +26,8 @@
   <main>
     <!-- a) START -->
     <section id="ekran-start" class="ekran">
+      <!-- Górny pasek: historia | tytuł | zębatka (w jednym rzędzie, nic nie zasłania tytułu) -->
+      <div class="start-gora">
       <button type="button" id="historia-otworz" class="ikona-historii" aria-label="Historia wyników">
         <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false">
           <g fill="currentColor">
@@ -35,6 +37,12 @@
           </g>
         </svg>
       </button>
+      <h1 class="tytul">
+        <span class="ikonka" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false">
+          <circle class="ikonka-kolo" cx="12" cy="12" r="12" fill="#ffc93c"/>
+          <path class="ikonka-znak" d="M8 8 L16 16 M16 8 L8 16" stroke="#1e3f8a" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        </svg></span> Tabliczka
+      </h1>
       <button type="button" id="ustawienia-otworz" class="zebatka" aria-label="Ustawienia dla rodzica">
         <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false">
           <g fill="currentColor">
@@ -47,12 +55,7 @@
           <circle cx="12" cy="12" r="3" fill="#fff"/>
         </svg>
       </button>
-      <h1 class="tytul">
-        <span class="ikonka" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false">
-          <circle class="ikonka-kolo" cx="12" cy="12" r="12" fill="#ffc93c"/>
-          <path class="ikonka-znak" d="M8 8 L16 16 M16 8 L8 16" stroke="#1e3f8a" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-        </svg></span> Tabliczka
-      </h1>
+      </div>
       <p class="pytanie" id="pytanie-zakres">Do ilu?</p>
       <div class="zakresy" role="group" aria-labelledby="pytanie-zakres">
         <button type="button" class="zakres" data-zakres="5" aria-pressed="false">do 5</button>
@@ -108,11 +111,11 @@
 
     <!-- e) HISTORIA wyników (tylko na tym urządzeniu) -->
     <section id="ekran-historia" class="ekran" hidden>
-      <h2 class="tytul">Historia</h2>
+      <h2 id="historia-naglowek" class="tytul" tabindex="-1">Historia</h2>
       <p id="historia-pusta" class="historia-pusta" hidden>Brak wyników. Zagraj pierwszą serię!</p>
       <ol id="historia-lista" class="historia-lista"></ol>
       <button type="button" id="historia-wyczysc" class="przycisk">Wyczyść</button>
-      <div id="historia-potwierdzenie" class="karta potwierdzenie" role="alertdialog" aria-labelledby="historia-pytanie" hidden>
+      <div id="historia-potwierdzenie" class="karta potwierdzenie" role="alertdialog" aria-modal="true" aria-labelledby="historia-pytanie" hidden>
         <p id="historia-pytanie" class="potwierdzenie-pytanie">Usunąć wszystkie wyniki?</p>
         <div class="przyciski">
           <button type="button" id="historia-tak" class="przycisk ostrzezenie">Tak, wyczyść</button>

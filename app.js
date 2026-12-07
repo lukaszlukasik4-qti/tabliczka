@@ -307,17 +307,21 @@ $("historia-otworz").addEventListener("click", () => otworzHistorie("start"));
 $("historia-z-podsumowania").addEventListener("click", () => otworzHistorie("podsumowanie"));
 $("historia-wroc").addEventListener("click", () => pokazEkran(stan.ekranPrzedHistoria));
 // „Wyczyść” – najpierw potwierdzenie w aplikacji (bez window.confirm).
+// Fokus: na „Anuluj” (bezpieczny wybór, czytnik ekranu ogłasza pytanie), potem z powrotem.
 $("historia-wyczysc").addEventListener("click", () => {
   el.historiaWyczysc.hidden = true;
   el.historiaPotwierdzenie.hidden = false;
+  $("historia-anuluj").focus();
 });
 $("historia-anuluj").addEventListener("click", () => {
   el.historiaPotwierdzenie.hidden = true;
   el.historiaWyczysc.hidden = false;
+  el.historiaWyczysc.focus();
 });
 $("historia-tak").addEventListener("click", () => {
   wyczyscHistorie(storage);
   pokazHistorie();
+  $("historia-naglowek").focus();
 });
 
 pokazZakres();

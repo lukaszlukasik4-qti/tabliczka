@@ -69,9 +69,25 @@ main {
   min-height: calc(100dvh - 24px);
 }
 
-/* START */
+/* START – treść od góry; odstępy rosną z wysokością ekranu, na niskim są ciaśniejsze. */
 #ekran-start {
-  justify-content: center;
+  justify-content: flex-start;
+  gap: clamp(10px, 2.5vh, 24px);
+}
+
+/* Górny pasek startu: historia | tytuł | zębatka w jednym rzędzie (nic nie nachodzi na tytuł). */
+.start-gora {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+#ekran-start .tytul {
+  flex: 1;
+  min-width: 0;
+  font-size: clamp(1.6rem, 8vw, 3.5rem);
 }
 
 .tytul {
@@ -111,7 +127,7 @@ main {
 }
 
 .seria {
-  min-height: 88px;
+  min-height: clamp(72px, 11vh, 120px);
   border: none;
   border-radius: 24px;
   background: var(--niebieski);
@@ -395,16 +411,9 @@ main {
   color: #fff;
 }
 
-/* ZĘBATKA (ustawienia dla rodzica) i HISTORIA – okrągłe przyciski w górnych rogach */
-#ekran-start {
-  position: relative;
-  padding-top: 60px; /* miejsce na przyciski w rogach – nie zasłaniają tytułu */
-}
-
+/* ZĘBATKA (ustawienia dla rodzica) i HISTORIA – okrągłe przyciski w górnych rogach (w pasku .start-gora) */
 .ikona-historii {
-  position: absolute;
-  top: 0;
-  left: 0;
+  flex: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -418,9 +427,7 @@ main {
 }
 
 .zebatka {
-  position: absolute;
-  top: 0;
-  right: 0;
+  flex: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -545,6 +552,11 @@ main {
 #ekran-historia {
   justify-content: flex-start;
   text-align: center;
+}
+
+/* Nagłówek dostaje fokus programowo (po wyczyszczeniu historii) – bez ramki fokusu. */
+#historia-naglowek:focus {
+  outline: none;
 }
 
 .historia-pusta {
