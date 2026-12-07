@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2b59c3">
+  <title>Tabliczka ×</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <!-- a) START -->
+    <section id="ekran-start" class="ekran">
+      <h1 class="tytul"><span class="ikonka" aria-hidden="true">×</span> Tabliczka ×</h1>
+      <p class="pytanie">Ile działań?</p>
+      <div class="serie">
+        <button type="button" class="seria" data-seria="10">10</button>
+        <button type="button" class="seria" data-seria="15">15</button>
+        <button type="button" class="seria" data-seria="20">20</button>
+      </div>
+    </section>
+
+    <!-- b) ĆWICZENIE -->
+    <section id="ekran-cwiczenie" class="ekran" hidden>
+      <div class="gora">
+        <p id="postep" class="postep" aria-live="polite">1 / 10</p>
+        <div class="pasek" aria-hidden="true"><div id="pasek-wypelnienie" class="pasek-wypelnienie"></div></div>
+      </div>
+      <div class="srodek">
+        <p id="dzialanie" class="dzialanie"><span id="czynniki">1 × 1</span> = <span id="wpis" class="wpis pusty">?</span></p>
+        <p id="informacja" class="informacja" role="status" aria-live="assertive" hidden></p>
+      </div>
+      <div id="klawiatura" class="klawiatura" role="group" aria-label="Klawiatura">
+        <button type="button" class="klawisz" data-cyfra="1">1</button>
+        <button type="button" class="klawisz" data-cyfra="2">2</button>
+        <button type="button" class="klawisz" data-cyfra="3">3</button>
+        <button type="button" class="klawisz" data-cyfra="4">4</button>
+        <button type="button" class="klawisz" data-cyfra="5">5</button>
+        <button type="button" class="klawisz" data-cyfra="6">6</button>
+        <button type="button" class="klawisz" data-cyfra="7">7</button>
+        <button type="button" class="klawisz" data-cyfra="8">8</button>
+        <button type="button" class="klawisz" data-cyfra="9">9</button>
+        <span class="klawisz-pusty" aria-hidden="true"></span>
+        <button type="button" class="klawisz" data-cyfra="0">0</button>
+        <button type="button" class="klawisz kasuj" data-akcja="kasuj" aria-label="Kasuj">⌫</button>
+      </div>
+    </section>
+
+    <!-- c) PODSUMOWANIE -->
+    <section id="ekran-podsumowanie" class="ekran" hidden>
+      <h2 class="tytul">Koniec!</h2>
+      <p id="wynik" class="wynik">0 / 10</p>
+      <p class="czas-linia"><span aria-hidden="true">⏱️</span> <span id="czas">0:00</span></p>
+      <p id="pochwala" class="pochwala" hidden>Bez pomyłek! Brawo!</p>
+      <ul id="pomylki" class="pomylki"></ul>
+      <div class="przyciski">
+        <button type="button" id="jeszcze-raz" class="przycisk glowny">Jeszcze raz</button>
+        <button type="button" id="powrot" class="przycisk">Start</button>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

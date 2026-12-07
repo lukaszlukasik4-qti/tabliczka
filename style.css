@@ -1,0 +1,391 @@
+/* Tabliczka – wygląd. Bez zewnętrznych czcionek i obrazków. */
+:root {
+  --tlo: #fff8e7;
+  --tekst: #1d2433;
+  --niebieski: #2b59c3;
+  --niebieski-ciemny: #1e3f8a;
+  --zielony: #1b7a34;
+  --zielony-tlo: #dff5e3;
+  --czerwony: #b3261e;
+  --czerwony-tlo: #fde3e1;
+  --klawisz: #ffffff;
+  --ramka: #c9cfdb;
+  --klawisz-rozmiar: clamp(64px, min(20vw, 11vh), 104px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--tlo);
+  color: var(--tekst);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+main {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+    max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+}
+
+.ekran {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  min-height: calc(100dvh - 24px);
+}
+
+/* START */
+#ekran-start {
+  justify-content: center;
+}
+
+.tytul {
+  margin: 0;
+  font-size: clamp(2rem, 9vw, 3.5rem);
+  text-align: center;
+  color: var(--niebieski-ciemny);
+}
+
+/* Ikonka „razy”: niebieski znak × w żółtym kółku (nie krzyżyk błędu). */
+.ikonka {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.2em;
+  height: 1.2em;
+  border-radius: 50%;
+  background: #ffc93c;
+  color: var(--niebieski-ciemny);
+  line-height: 1;
+  vertical-align: -0.15em;
+}
+
+.pytanie {
+  margin: 0;
+  font-size: clamp(1.2rem, 5vw, 1.8rem);
+}
+
+.serie {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.seria {
+  min-height: 88px;
+  border: none;
+  border-radius: 24px;
+  background: var(--niebieski);
+  color: #fff;
+  font-size: clamp(2.2rem, 10vw, 3.2rem);
+  font-weight: 800;
+  box-shadow: 0 6px 0 var(--niebieski-ciemny);
+}
+
+.seria:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 var(--niebieski-ciemny);
+}
+
+/* ĆWICZENIE */
+#ekran-cwiczenie {
+  justify-content: space-between;
+}
+
+.gora {
+  width: 100%;
+  max-width: 520px;
+}
+
+.postep {
+  margin: 0 0 6px;
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.pasek {
+  height: 14px;
+  border-radius: 7px;
+  background: #e3e6ee;
+  overflow: hidden;
+}
+
+.pasek-wypelnienie {
+  height: 100%;
+  width: 0;
+  background: var(--niebieski);
+  transition: width 0.2s;
+}
+
+.srodek {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 8.5em;
+}
+
+.dzialanie {
+  margin: 0;
+  font-size: clamp(2rem, 11vw, 5rem);
+  font-weight: 800;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.wpis {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0 0.1em;
+  border-bottom: 6px solid var(--niebieski);
+  text-align: center;
+  color: var(--niebieski-ciemny);
+}
+
+.wpis.pusty {
+  color: #8a93a6;
+}
+
+/* Błędna odpowiedź w czasie informacji "źle": szara i przekreślona. */
+.wpis.zla-odpowiedz {
+  color: #8a93a6;
+  text-decoration: line-through;
+  text-decoration-thickness: 0.08em;
+}
+
+.informacja {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  margin: 0;
+  padding: 8px 20px;
+  border-radius: 16px;
+  font-size: clamp(1.6rem, 8vw, 2.6rem);
+  font-weight: 800;
+  text-align: center;
+}
+
+.informacja .linia {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35em;
+  white-space: nowrap;
+}
+
+/* Znak w kółku rysowany CSS-em: zielone ✓ albo czerwone ! (inne niż × w działaniu). */
+.informacja .znak {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 1em;
+  line-height: 1;
+}
+
+.informacja.dobrze .znak {
+  background: var(--zielony);
+}
+
+.informacja.dobrze .znak::before {
+  content: "✓";
+}
+
+.informacja.zle .znak {
+  background: var(--czerwony);
+}
+
+.informacja.zle .znak::before {
+  content: "!";
+  font-weight: 900;
+}
+
+.informacja .poprawny {
+  font-variant-numeric: tabular-nums;
+}
+
+.informacja.dobrze {
+  color: var(--zielony);
+  background: var(--zielony-tlo);
+}
+
+.informacja.zle {
+  color: var(--czerwony);
+  background: var(--czerwony-tlo);
+}
+
+.klawiatura {
+  display: grid;
+  grid-template-columns: repeat(3, var(--klawisz-rozmiar));
+  grid-auto-rows: var(--klawisz-rozmiar);
+  gap: 10px;
+  justify-content: center;
+}
+
+.klawisz {
+  width: 100%;
+  height: 100%;
+  min-width: 64px;
+  min-height: 64px;
+  border: 2px solid var(--ramka);
+  border-radius: 18px;
+  background: var(--klawisz);
+  font-size: clamp(1.8rem, 8vw, 2.6rem);
+  font-weight: 700;
+  box-shadow: 0 4px 0 var(--ramka);
+}
+
+.klawisz:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--ramka);
+}
+
+.klawisz.kasuj {
+  background: #fff1d6;
+}
+
+/* PODSUMOWANIE */
+#ekran-podsumowanie {
+  justify-content: center;
+  text-align: center;
+}
+
+.wynik {
+  margin: 0;
+  font-size: clamp(3rem, 16vw, 5.5rem);
+  font-weight: 800;
+  color: var(--niebieski-ciemny);
+}
+
+.czas-linia {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.pochwala {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--zielony);
+}
+
+.pomylki {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.pomylki li {
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--czerwony-tlo);
+  color: var(--czerwony);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.przyciski {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.przycisk {
+  min-height: 64px;
+  min-width: 140px;
+  padding: 0 24px;
+  border: 2px solid var(--niebieski);
+  border-radius: 20px;
+  background: #fff;
+  color: var(--niebieski-ciemny);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.przycisk.glowny {
+  background: var(--niebieski);
+  color: #fff;
+}
+
+/* Poziomo i niska wysokość (telefon/tablet w poziomie): działanie obok klawiatury. */
+@media (orientation: landscape) and (min-width: 600px) {
+  #ekran-cwiczenie {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto 1fr;
+    align-items: center;
+    column-gap: 24px;
+  }
+
+  .gora {
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+
+  .klawiatura {
+    --klawisz-rozmiar: clamp(64px, 16vh, 110px);
+  }
+
+  .serie {
+    flex-direction: row;
+    max-width: 700px;
+  }
+
+  .seria {
+    flex: 1;
+  }
+}
