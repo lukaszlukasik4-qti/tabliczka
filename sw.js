@@ -1,6 +1,6 @@
 // Service worker Tabliczki: pliki w cache do pracy offline (najpierw sieć)
 // i obsługa kliknięcia powiadomienia (start serii 10).
-const CACHE = "tabliczka-v5";
+const CACHE = "tabliczka-v6";
 const PLIKI = [
   "./",
   "./index.html",

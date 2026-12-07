@@ -174,8 +174,30 @@ function zawin(linia) {
   return czesci.join("\r\n ");
 }
 
+// Koniec wydarzenia: DTSTART + 10 minut, ten sam czas lokalny "pływający".
+// Dzień liczony z daty kalendarzowej (południe), żeby zmiana czasu nie przesunęła dnia.
+function koniecIcs(start, godzina) {
+  const [gg, mm] = godzina.split(":").map(Number);
+  const minuty = gg * 60 + mm + 10;
+  const dzien = new Date(start.getFullYear(), start.getMonth(), start.getDate() + Math.floor(minuty / 1440), 12);
+  const reszta = minuty % 1440;
+  return czasLokalnyIcs(dzien, `${dwie(Math.floor(reszta / 60))}:${dwie(reszta % 60)}`);
+}
+
+const ZNAKI_UID = "0123456789abcdefghijklmnopqrstuvwxyz";
+
+// Unikalny UID przy każdym pobraniu (iOS może odrzucić powtórzony UID).
+function uidIcs(godzina, teraz, losowa) {
+  let znaki = "";
+  for (let i = 0; i < 6; i++) {
+    znaki += ZNAKI_UID[Math.floor(losowa() * ZNAKI_UID.length) % ZNAKI_UID.length];
+  }
+  return `tabliczka-${godzina.replace(":", "")}-${czasUtcIcs(teraz)}-${znaki}@tabliczka.local`;
+}
+
 // k) Plik kalendarza z codziennym przypomnieniem.
-export function utworzIcs(godzina, adres, teraz) {
+// losowa – funkcja jak Math.random (w testach wstrzykiwana, by wynik był powtarzalny).
+export function utworzIcs(godzina, adres, teraz, losowa = Math.random) {
   if (!poprawnaGodzina(godzina)) {
     throw new Error("Godzina musi mieć postać GG:MM (od 00:00 do 23:59).");
   }
@@ -186,11 +208,12 @@ export function utworzIcs(godzina, adres, teraz) {
     "VERSION:2.0",
     "PRODID:-//firma-agenci//Tabliczka//PL",
     "CALSCALE:GREGORIAN",
+    "METHOD:PUBLISH",
     "BEGIN:VEVENT",
-    `UID:tabliczka-${godzina.replace(":", "")}@tabliczka.local`,
+    `UID:${uidIcs(godzina, teraz, losowa)}`,
     `DTSTAMP:${czasUtcIcs(teraz)}`,
     `DTSTART:${czasLokalnyIcs(start, godzina)}`,
-    "DURATION:PT10M",
+    `DTEND:${koniecIcs(start, godzina)}`,
     "RRULE:FREQ=DAILY",
     `SUMMARY:${tekstIcs("Tabliczka mnożenia – 10 przykładów")}`,
     `URL:${link}`,
@@ -198,7 +221,7 @@ export function utworzIcs(godzina, adres, teraz) {
     "BEGIN:VALARM",
     "ACTION:DISPLAY",
     `DESCRIPTION:${tekstIcs("Tabliczka mnożenia – 10 przykładów")}`,
-    "TRIGGER:PT0M",
+    "TRIGGER:-PT0M",
     "END:VALARM",
     "END:VEVENT",
     "END:VCALENDAR",
