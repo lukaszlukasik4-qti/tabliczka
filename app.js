@@ -8,9 +8,10 @@ const POCHWALY = ["Super!", "Brawo!", "Świetnie!", "Ekstra!", "Doskonale!"];
 // Parametry adresu: ?seed=123 (tylko liczba całkowita >= 0), ?szybko=1.
 const parametry = new URLSearchParams(window.location.search);
 const tekstZiarna = parametry.get("seed");
-const losuj = tekstZiarna !== null && /^\d{1,10}$/.test(tekstZiarna)
-  ? utworzLosowanie(Number(tekstZiarna))
-  : Math.random;
+const poprawneZiarno = tekstZiarna !== null && /^\d{1,10}$/.test(tekstZiarna);
+const losuj = poprawneZiarno ? utworzLosowanie(Number(tekstZiarna)) : Math.random;
+// Pochwała z osobnego, też deterministycznego źródła (stałe zrzuty w testach).
+const losujPochwale = poprawneZiarno ? utworzLosowanie(Number(tekstZiarna) + 1) : Math.random;
 const szybko = parametry.get("szybko") === "1";
 const CZAS_DOBRZE = szybko ? 100 : 1200;
 const CZAS_ZLE = szybko ? 100 : 2000;
@@ -107,7 +108,7 @@ function zatwierdz() {
 
   const dobrze = ocen(stan.wpis, d.wynik);
   if (dobrze) {
-    const pochwala = POCHWALY[Math.floor(Math.random() * POCHWALY.length)];
+    const pochwala = POCHWALY[Math.floor(losujPochwale() * POCHWALY.length)];
     pokazInformacje("dobrze", pochwala);
   } else {
     pokazInformacje("zle", "Ojej!", `${d.a} × ${d.b} = ${d.wynik}`);

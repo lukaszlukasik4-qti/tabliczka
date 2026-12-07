@@ -29,11 +29,13 @@ self.addEventListener("activate", (e) => {
 });
 
 // Najpierw sieć (poprawki z serwera od razu), bez sieci – cache.
+// cache: "no-cache" – przeglądarka sprawdza plik na serwerze zamiast brać starą kopię
+// z pamięci HTTP (GitHub Pages trzyma ją do 10 min).
 self.addEventListener("fetch", (e) => {
   const zadanie = e.request;
   if (zadanie.method !== "GET" || new URL(zadanie.url).origin !== self.location.origin) return;
   e.respondWith(
-    fetch(zadanie)
+    fetch(zadanie, { cache: "no-cache" })
       .then((odp) => {
         if (odp.ok) {
           const kopia = odp.clone();

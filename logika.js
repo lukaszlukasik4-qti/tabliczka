@@ -9,7 +9,7 @@ function losujIndeks(losuj, n) {
   return Math.min(Math.max(i, 0), n - 1);
 }
 
-// a) Seria działań {a, b, wynik}; ta sama para nie wystąpi dwa razy z rzędu.
+// a) Seria działań {a, b, wynik}, a i b od 2 do zakresu; ta sama para nie wystąpi dwa razy z rzędu.
 export function generujSerie(liczba, zakres, losuj = Math.random) {
   if (!DOZWOLONE_LICZBY.includes(liczba)) {
     throw new Error("Liczba przykładów musi wynosić 10, 15 albo 20.");
@@ -20,7 +20,9 @@ export function generujSerie(liczba, zakres, losuj = Math.random) {
   if (typeof losuj !== "function") {
     throw new Error("Losowanie musi być funkcją.");
   }
-  const wszystkich = zakres * zakres; // liczba możliwych par
+  // Czynniki od 2 do zakresu (bez mnożenia przez 1).
+  const ile = zakres - 1; // liczba możliwych czynników
+  const wszystkich = ile * ile; // liczba możliwych par
   const seria = [];
   let poprzedni = -1;
   for (let i = 0; i < liczba; i++) {
@@ -32,8 +34,8 @@ export function generujSerie(liczba, zakres, losuj = Math.random) {
       const k = losujIndeks(losuj, wszystkich - 1);
       indeks = k >= poprzedni ? k + 1 : k;
     }
-    const a = Math.floor(indeks / zakres) + 1;
-    const b = (indeks % zakres) + 1;
+    const a = Math.floor(indeks / ile) + 2;
+    const b = (indeks % ile) + 2;
     seria.push({ a, b, wynik: a * b });
     poprzedni = indeks;
   }
