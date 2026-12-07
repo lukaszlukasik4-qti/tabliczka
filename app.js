@@ -1,8 +1,11 @@
 // Interfejs ćwiczenia: start -> ćwiczenie -> podsumowanie.
 import { generujSerie, utworzLosowanie, czyZatwierdzic, ocen, podsumuj } from "./logika.js";
 import { uruchomPrzypomnienie } from "./przypomnienie.js";
+import { dodajWynik, formatujDate, wczytajHistorie, zapiszHistorie, wyczyscHistorie } from "./historia.js";
 
-const ZAKRES = 10; // zakres 5 dojdzie w zadaniu 07
+const KLUCZ_ZAKRES = "tabliczka.zakres";
+const ZAKRESY = [5, 10];
+const DOMYSLNY_ZAKRES = 10;
 const POCHWALY = ["Super!", "Brawo!", "Świetnie!", "Ekstra!", "Doskonale!"];
 
 // Parametry adresu: ?seed=123 (tylko liczba całkowita >= 0), ?szybko=1.
@@ -22,6 +25,7 @@ const ekrany = {
   cwiczenie: $("ekran-cwiczenie"),
   podsumowanie: $("ekran-podsumowanie"),
   ustawienia: $("ekran-ustawienia"),
+  historia: $("ekran-historia"),
 };
 const el = {
   postep: $("postep"),
@@ -33,9 +37,43 @@ const el = {
   czas: $("czas"),
   pochwala: $("pochwala"),
   pomylki: $("pomylki"),
+  historiaLista: $("historia-lista"),
+  historiaPusta: $("historia-pusta"),
+  historiaWyczysc: $("historia-wyczysc"),
+  historiaPotwierdzenie: $("historia-potwierdzenie"),
 };
 
+// localStorage może być niedostępny (np. tryb prywatny) – wtedy null i brak zapisu.
+function pobierzStorage() {
+  try {
+    return window.localStorage;
+  } catch {
+    return null;
+  }
+}
+const storage = pobierzStorage();
+
+function wczytajZakres() {
+  try {
+    const z = Number(storage.getItem(KLUCZ_ZAKRES));
+    return ZAKRESY.includes(z) ? z : DOMYSLNY_ZAKRES;
+  } catch {
+    return DOMYSLNY_ZAKRES;
+  }
+}
+
+function zapiszZakres(zakres) {
+  try {
+    storage.setItem(KLUCZ_ZAKRES, String(zakres));
+  } catch {
+    // brak zapisu – wybór działa do zamknięcia aplikacji
+  }
+}
+
 const stan = {
+  zakres: wczytajZakres(),
+  zakresSerii: DOMYSLNY_ZAKRES,
+  ekranPrzedHistoria: "start",
   dlugosc: 10,
   seria: [],
   indeks: 0,
@@ -53,10 +91,25 @@ function pokazEkran(nazwa) {
   }
 }
 
+// Przełącznik zakresu: aria-pressed na wybranym przycisku.
+function pokazZakres() {
+  for (const p of document.querySelectorAll("[data-zakres]")) {
+    p.setAttribute("aria-pressed", String(Number(p.dataset.zakres) === stan.zakres));
+  }
+}
+
+function wybierzZakres(zakres) {
+  if (!ZAKRESY.includes(zakres)) return;
+  stan.zakres = zakres;
+  zapiszZakres(zakres);
+  pokazZakres();
+}
+
 function rozpocznij(dlugosc) {
   clearTimeout(stan.timer);
   stan.dlugosc = dlugosc;
-  stan.seria = generujSerie(dlugosc, ZAKRES, losuj);
+  stan.zakresSerii = stan.zakres;
+  stan.seria = generujSerie(dlugosc, stan.zakresSerii, losuj);
   stan.indeks = 0;
   stan.odpowiedzi = [];
   pokazEkran("cwiczenie");
@@ -161,10 +214,67 @@ function pokazPodsumowanie() {
   }
   el.pomylki.hidden = p.pomylki.length === 0;
   el.pochwala.hidden = p.pomylki.length !== 0;
+  zapiszWynik(p);
   pokazEkran("podsumowanie");
 }
 
+// Wynik ukończonej serii -> historia na urządzeniu (bez danych osobowych).
+function zapiszWynik(p) {
+  const wpis = {
+    data: formatujDate(new Date()),
+    dobre: p.dobre,
+    wszystkie: p.wszystkie,
+    czas: p.czas,
+    zakres: stan.zakresSerii,
+  };
+  try {
+    zapiszHistorie(storage, dodajWynik(wczytajHistorie(storage), wpis));
+  } catch {
+    // zły wpis lub brak zapisu – podsumowanie i tak się pokazuje
+  }
+}
+
+// ---------- ekran HISTORIA ----------
+
+function pokazHistorie() {
+  const lista = wczytajHistorie(storage);
+  el.historiaLista.replaceChildren();
+  for (const w of lista) {
+    const li = document.createElement("li");
+    li.className = "historia-wpis";
+    const pola = [
+      ["historia-data", w.data],
+      ["historia-wynik", `${w.dobre} / ${w.wszystkie}`],
+      ["historia-czas", w.czas],
+      ["historia-zakres", `do ${w.zakres}`],
+    ];
+    for (const [klasa, tekst] of pola) {
+      const s = document.createElement("span");
+      s.className = klasa;
+      s.textContent = tekst;
+      li.append(s);
+    }
+    el.historiaLista.append(li);
+  }
+  const pusta = lista.length === 0;
+  el.historiaLista.hidden = pusta;
+  el.historiaPusta.hidden = !pusta;
+  el.historiaWyczysc.hidden = pusta;
+  el.historiaPotwierdzenie.hidden = true;
+}
+
+function otworzHistorie(skad) {
+  clearTimeout(stan.timer);
+  stan.ekranPrzedHistoria = skad;
+  pokazHistorie();
+  pokazEkran("historia");
+}
+
 // Zdarzenia
+for (const przycisk of document.querySelectorAll("[data-zakres]")) {
+  przycisk.addEventListener("click", () => wybierzZakres(Number(przycisk.dataset.zakres)));
+}
+
 for (const przycisk of document.querySelectorAll("[data-seria]")) {
   przycisk.addEventListener("click", () => rozpocznij(Number(przycisk.dataset.seria)));
 }
@@ -193,6 +303,24 @@ $("powrot").addEventListener("click", () => {
   pokazEkran("start");
 });
 
+$("historia-otworz").addEventListener("click", () => otworzHistorie("start"));
+$("historia-z-podsumowania").addEventListener("click", () => otworzHistorie("podsumowanie"));
+$("historia-wroc").addEventListener("click", () => pokazEkran(stan.ekranPrzedHistoria));
+// „Wyczyść” – najpierw potwierdzenie w aplikacji (bez window.confirm).
+$("historia-wyczysc").addEventListener("click", () => {
+  el.historiaWyczysc.hidden = true;
+  el.historiaPotwierdzenie.hidden = false;
+});
+$("historia-anuluj").addEventListener("click", () => {
+  el.historiaPotwierdzenie.hidden = true;
+  el.historiaWyczysc.hidden = false;
+});
+$("historia-tak").addEventListener("click", () => {
+  wyczyscHistorie(storage);
+  pokazHistorie();
+});
+
+pokazZakres();
 uruchomPrzypomnienie({ pokazEkran, start: rozpocznij });
 
 // ?start=10 (z powiadomienia lub kalendarza): od razu seria 10, potem adres bez "start",

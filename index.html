@@ -26,6 +26,15 @@
   <main>
     <!-- a) START -->
     <section id="ekran-start" class="ekran">
+      <button type="button" id="historia-otworz" class="ikona-historii" aria-label="Historia wyników">
+        <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false">
+          <g fill="currentColor">
+            <rect x="3" y="13" width="4.5" height="8" rx="1"/>
+            <rect x="9.75" y="8" width="4.5" height="13" rx="1"/>
+            <rect x="16.5" y="3" width="4.5" height="18" rx="1"/>
+          </g>
+        </svg>
+      </button>
       <button type="button" id="ustawienia-otworz" class="zebatka" aria-label="Ustawienia dla rodzica">
         <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false">
           <g fill="currentColor">
@@ -44,6 +53,11 @@
           <path class="ikonka-znak" d="M8 8 L16 16 M16 8 L8 16" stroke="#1e3f8a" stroke-width="2.6" stroke-linecap="round" fill="none"/>
         </svg></span> Tabliczka
       </h1>
+      <p class="pytanie" id="pytanie-zakres">Do ilu?</p>
+      <div class="zakresy" role="group" aria-labelledby="pytanie-zakres">
+        <button type="button" class="zakres" data-zakres="5" aria-pressed="false">do 5</button>
+        <button type="button" class="zakres" data-zakres="10" aria-pressed="true">do 10</button>
+      </div>
       <p class="pytanie">Ile działań?</p>
       <div class="serie">
         <button type="button" class="seria" data-seria="10">10</button>
@@ -88,7 +102,24 @@
       <div class="przyciski">
         <button type="button" id="jeszcze-raz" class="przycisk glowny">Jeszcze raz</button>
         <button type="button" id="powrot" class="przycisk">Start</button>
+        <button type="button" id="historia-z-podsumowania" class="przycisk">Historia</button>
       </div>
+    </section>
+
+    <!-- e) HISTORIA wyników (tylko na tym urządzeniu) -->
+    <section id="ekran-historia" class="ekran" hidden>
+      <h2 class="tytul">Historia</h2>
+      <p id="historia-pusta" class="historia-pusta" hidden>Brak wyników. Zagraj pierwszą serię!</p>
+      <ol id="historia-lista" class="historia-lista"></ol>
+      <button type="button" id="historia-wyczysc" class="przycisk">Wyczyść</button>
+      <div id="historia-potwierdzenie" class="karta potwierdzenie" role="alertdialog" aria-labelledby="historia-pytanie" hidden>
+        <p id="historia-pytanie" class="potwierdzenie-pytanie">Usunąć wszystkie wyniki?</p>
+        <div class="przyciski">
+          <button type="button" id="historia-tak" class="przycisk ostrzezenie">Tak, wyczyść</button>
+          <button type="button" id="historia-anuluj" class="przycisk">Anuluj</button>
+        </div>
+      </div>
+      <button type="button" id="historia-wroc" class="przycisk glowny">Wróć</button>
     </section>
 
     <!-- d) USTAWIENIA (dla rodzica) -->

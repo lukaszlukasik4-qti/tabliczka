@@ -126,6 +126,38 @@ main {
   box-shadow: 0 2px 0 var(--niebieski-ciemny);
 }
 
+/* Przełącznik zakresu „do 5” / „do 10” – wybrany: żółty z ramką. */
+.zakresy {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.zakres {
+  flex: 1;
+  min-width: 0;
+  min-height: 64px;
+  border: 3px solid var(--ramka);
+  border-radius: 20px;
+  background: #fff;
+  color: var(--niebieski-ciemny);
+  font-size: clamp(1.5rem, 7vw, 2rem);
+  font-weight: 800;
+  box-shadow: 0 4px 0 var(--ramka);
+}
+
+.zakres[aria-pressed="true"] {
+  border-color: var(--niebieski-ciemny);
+  background: #ffc93c;
+  box-shadow: 0 4px 0 var(--niebieski-ciemny);
+}
+
+.zakres:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--ramka);
+}
+
 /* ĆWICZENIE */
 #ekran-cwiczenie {
   justify-content: space-between;
@@ -363,9 +395,26 @@ main {
   color: #fff;
 }
 
-/* ZĘBATKA (ustawienia dla rodzica) */
+/* ZĘBATKA (ustawienia dla rodzica) i HISTORIA – okrągłe przyciski w górnych rogach */
 #ekran-start {
   position: relative;
+  padding-top: 60px; /* miejsce na przyciski w rogach – nie zasłaniają tytułu */
+}
+
+.ikona-historii {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 2px solid var(--ramka);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--niebieski);
 }
 
 .zebatka {
@@ -490,6 +539,96 @@ main {
 
 #ekran-ustawienia .przycisk {
   min-height: 56px;
+}
+
+/* HISTORIA */
+#ekran-historia {
+  justify-content: flex-start;
+  text-align: center;
+}
+
+.historia-pusta {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #5b6478;
+}
+
+.historia-lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 520px;
+}
+
+.historia-wpis {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "data zakres"
+    "wynik czas";
+  align-items: center;
+  gap: 2px 12px;
+  padding: 10px 14px;
+  border: 2px solid var(--ramka);
+  border-radius: 16px;
+  background: #fff;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+.historia-data {
+  grid-area: data;
+  font-size: 1rem;
+  color: #5b6478;
+}
+
+.historia-wynik {
+  grid-area: wynik;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--niebieski-ciemny);
+}
+
+.historia-czas {
+  grid-area: czas;
+  justify-self: end;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.historia-czas::before {
+  content: "⏱️ ";
+}
+
+.historia-zakres {
+  grid-area: zakres;
+  justify-self: end;
+  padding: 2px 10px;
+  border-radius: 10px;
+  background: #fff1d6;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.potwierdzenie {
+  align-items: center;
+}
+
+.potwierdzenie-pytanie {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.przycisk.ostrzezenie {
+  border-color: var(--czerwony);
+  background: var(--czerwony);
+  color: #fff;
 }
 
 /* BANER PRZYPOMNIENIA */
